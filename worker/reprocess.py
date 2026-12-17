@@ -12,7 +12,6 @@ import argparse
 import asyncio
 
 from arq.connections import RedisSettings, create_pool
-
 from pipeline import db
 from pipeline.settings import get_settings
 

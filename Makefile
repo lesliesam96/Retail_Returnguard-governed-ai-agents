@@ -41,6 +41,10 @@ vault-init: ## re-run the vault bootstrap
 opa-test: ## run the OPA policy unit tests (infra/opa/*_test.rego)
 	$(COMPOSE) exec -T opa /opa test /policies -v
 
+lint: ## the same lint checks CI runs (needs ruff and node; see .github/workflows/ci.yml)
+	ruff check .
+	cd frontend && npm run lint && npx tsc --noEmit
+
 smoke: ## run every verify script
 	$(PY) scripts/smoke.py
 
@@ -84,4 +88,4 @@ restore: ## restore from backups/
 seed-images: ## re-upload seed/images/* over the product photos already in MinIO
 	$(COMPOSE) run --rm -e REFRESH_IMAGES=1 backend python -m seed.seed
 
-.PHONY: help preflight up up-lite down nuke logs migrate makemigration seed seed-images vault-init opa-test smoke dataset train loadtest backup restore reembed-policy sync-prompts replay reprocess mcp-setup bifrost-setup ai-setup
+.PHONY: help preflight up up-lite down nuke logs migrate makemigration seed seed-images vault-init opa-test lint smoke dataset train loadtest backup restore reembed-policy sync-prompts replay reprocess mcp-setup bifrost-setup ai-setup

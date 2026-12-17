@@ -13,7 +13,7 @@ from sqlalchemy.exc import DataError
 from app import telemetry
 from app.logging import configure, log
 from app.ratelimit import limiter
-from app.routers import health
+from app.routers import analytics, appeals, dashboard, health, orders, returns, shop, ws
 
 configure()
 
@@ -64,8 +64,6 @@ async def security_headers(request, call_next):
 
 
 app.include_router(health.router)
-
-from app.routers import analytics, appeals, dashboard, orders, returns, shop, ws
 
 app.include_router(shop.router)
 app.include_router(orders.router)

@@ -68,8 +68,9 @@ def build_sample(n_each: int = 6) -> None:
         for i, raw in enumerate(_openai_images(n_each)):
             Image.open(io.BytesIO(raw)).convert("RGB").save(SAMPLE / "ai" / f"ai_{i}.jpg", quality=90)
     if not list((SAMPLE / "real").glob("*.jpg")):
-        from pipeline import db, storage_worker  # noqa: F401
         import asyncio
+
+        from pipeline import db, storage_worker  # noqa: F401
 
         async def _pull():
             await db.start()

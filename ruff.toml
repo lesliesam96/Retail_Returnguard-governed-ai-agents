@@ -1,0 +1,11 @@
+# Lint rules enforced by CI (.github/workflows/ci.yml). Formatting is not enforced:
+# the code is deliberately compact and `ruff format` would rewrite most files.
+line-length = 100
+target-version = "py313"
+extend-exclude = ["frontend", "backups", "backend/alembic/versions"]
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]
+ignore = [
+  "B008",  # FastAPI's Depends(...) / Query(...) in parameter defaults is the framework idiom
+]

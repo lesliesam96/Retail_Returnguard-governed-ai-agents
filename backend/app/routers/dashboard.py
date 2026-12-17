@@ -40,7 +40,7 @@ async def queue(
       JOIN order_items oi ON oi.id = r.order_item_id
       WHERE r.status = :st
     """
-    params = {"st": status}
+    params: dict[str, str | None] = {"st": status}
     if mine:
         q += " AND r.claimed_by = :rev"
         params["rev"] = p.reviewer_id
@@ -285,9 +285,10 @@ async def edit_policy(edits: list[PolicyEdit], p: Principal = Depends(admin),
     await session.commit()
 
     # re-embed to Qdrant via the worker
-    from app.services.queue import _pool  # noqa: F401
     from arq import create_pool
     from arq.connections import RedisSettings
+
+    from app.services.queue import _pool  # noqa: F401
     from app.settings import get_settings
     pool = await create_pool(RedisSettings.from_dsn(get_settings().redis_url))
     await pool.enqueue_job("reembed_policy")

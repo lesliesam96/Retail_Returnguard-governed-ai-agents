@@ -3,11 +3,10 @@ Agents never reach this directly; ContextForge sits in front (per-agent scoping)
 """
 from __future__ import annotations
 
+import tools
 import uvicorn
 from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
-
-import tools
 
 mcp = MCPServer("returnguard-tools", instructions="ReturnGuard return-review tools")
 

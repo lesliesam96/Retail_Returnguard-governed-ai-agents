@@ -1,10 +1,9 @@
 """Keycloak helpers for the host-side verify_* / scenario scripts."""
 from __future__ import annotations
 
-import httpx
-
 import os
 
+import httpx
 from _rg import _E
 
 KC = os.getenv("RG_KEYCLOAK", "http://localhost:8081")

@@ -16,13 +16,12 @@ import os
 import pathlib
 
 import httpx
-from PIL import Image
-from sqlalchemy import select
-from sqlalchemy.dialects.postgresql import insert
-
 from app.db import Session
 from app.models import PolicyDoc, Product
 from app.services import storage
+from PIL import Image
+from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert
 
 HERE = pathlib.Path(__file__).parent
 PRODUCTS = json.loads((HERE / "products.json").read_text())

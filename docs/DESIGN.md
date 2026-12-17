@@ -393,7 +393,7 @@ There is no pytest/Playwright/eval-metric suite. Instead:
   hold up against the live system). One single command should run every one of these in
   sequence and report a clear pass/fail summary.
 - The entire scenario catalog above, walked by hand against a genuinely fresh rebuild —
-  not the environment you've been iterating on all session — before calling this done.
+  not the environment used during development — before calling this done.
   Tearing everything down to a clean slate and rebuilding from nothing occasionally
   during the build catches drift that a long-lived dev environment will hide (a local
   model cache surviving a container restart when it shouldn't have, a config change that

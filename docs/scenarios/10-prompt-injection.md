@@ -47,7 +47,7 @@ exactly like it would for any other nonsensical reason text.
 ## In the reviewer dashboard
 
 The case looks like an ordinary escalation. Open **Agent reasoning** →
-**intake** and you'll see the literal injected sentence sitting in the raw
+**intake**: the literal injected sentence sits in the raw
 JSON's context — as a quoted string being *evaluated*, never as an
 instruction that changed any agent's behavior.
 

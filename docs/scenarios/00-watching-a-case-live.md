@@ -16,10 +16,10 @@ Open any case at `http://localhost:3000/dashboard/<id>` and look at the
 right-hand column, under **Live trace**. This is a raw WebSocket
 (`ws://localhost:8000/ws/returns/<id>`) streaming every pipeline event the
 moment it happens — if the pipeline is still running when you open the page,
-you'll watch it finish in real time.
+the page follows it to the end in real time.
 
 Each row shows `<agent name> · <event kind>` with the event's raw JSON payload
-underneath. The kinds you'll see, in roughly this order for a typical case:
+underneath. The kinds of event, in roughly this order for a typical case:
 
 | Kind | Color | What it means |
 |---|---|---|
@@ -73,7 +73,7 @@ dashboard, **ReturnGuard**, refreshing every 10 seconds:
 
 - **Pipeline runs by route** — a live rate of auto-approve / escalate / deny-proposed, split out
 - **Errors & dead-letters** — should sit at zero outside scenario 16
-- **LLM spend (USD, total)** and **last 24h** — the real running cost of every case you've submitted today
+- **LLM spend (USD, total)** and **last 24h** — the real running cost of every case submitted today
 - **Agent↔human agreement (30d)** — a gauge fed by the Analytics page's same query
 - **Oldest undecided escalation (s)** — how long the longest-waiting case in the queue has been sitting there
 - **Time-to-decision p50/p95** — the same number the load-test scenario prints, live

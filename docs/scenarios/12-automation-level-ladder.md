@@ -67,8 +67,8 @@ auto-approval, but nothing gets randomly pulled back for human review anymore.
   bar grow only once you're above `shadow`/`suggest`, and watch **qa samples**
   grow only at `assist`, not `auto`.
 - **Grafana → Pipeline runs by route:** the clearest single panel for
-  narrating this scenario live to a class — the mix of `auto_approve` vs.
-  `escalate` visibly shifts as you change the level between submissions.
+  following this scenario live — the mix of `auto_approve` vs.
+  `escalate` visibly shifts when the level changes between submissions.
 
 ## Why it matters
 

@@ -24,15 +24,15 @@ of the mug set.
 
 Log in to the dashboard as `admin1@returnguard.local` / `admin1`, go to
 **Governance**, and set the **global** row's **Automation level** to `assist`,
-then **Save**. (If you've just done the [automation ladder](12-automation-level-ladder.md)
-walkthrough it may already be there.)
+then **Save**. (If the [automation ladder](12-automation-level-ladder.md)
+walkthrough was run just before, it may already be there.)
 
 ## Walkthrough (as the customer)
 
 1. Go to `http://localhost:3000`, click **Sign in** (register a new account
    from Keycloak's login page if you don't have one).
 2. Find the **Ceramic Mug Set (4)** in the shop grid, open it, and click
-   **Add to cart** — you'll land on the cart page.
+   **Add to cart** — the cart page opens.
 3. Click **Checkout**, fill in an address and city/ZIP, leave the pre-filled
    test card as-is, and click **Pay $32.00**.
 4. Go to **My orders**, open the order you just placed, and click

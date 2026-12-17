@@ -59,9 +59,9 @@ about a hard case," it's "the agents never got a case worth deciding."
   not a model call, so there's nothing to trace there. Compare the **LLM
   spend** stat on Grafana before and after: it doesn't move for this case at
   all.
-- **Live Trace:** the shortest trace you'll see across every walkthrough —
-  good for showing a class the contrast against, say,
-  [scenario 06](06-fraud-ring.md)'s much longer one.
+- **Live Trace:** the shortest trace of all the walkthroughs —
+  a useful contrast with
+  the much longer trace of [scenario 06](06-fraud-ring.md).
 
 ## Why it matters
 

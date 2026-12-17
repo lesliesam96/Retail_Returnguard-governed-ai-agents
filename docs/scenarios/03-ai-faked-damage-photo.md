@@ -44,7 +44,7 @@ cracked product that an image model generated, not a camera.
 
 ## What happens behind the scenes
 
-| Agent | What it does here | What you'll see |
+| Agent | What it does here | What it shows |
 |---|---|---|
 | **policy** | eligibility check as normal — has no opinion on photo authenticity | `eligible: yes` (policy alone doesn't catch this) |
 | **image** | CLIP similarity may look *plausible* (the fake looks like the product) — but the AI-image detector scores it high | `ai_generated_score` well above 0.5, `detector: "haywoodsloan/ai-image-detector-deploy"` |

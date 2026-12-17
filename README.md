@@ -1,5 +1,7 @@
 # ReturnGuard
 
+[![CI](https://github.com/lesliesam96/Retail_Returnguard-governed-ai-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/lesliesam96/Retail_Returnguard-governed-ai-agents/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 **A real e-commerce return/refund process, run by a governed multi-agent AI system.**
 
 Most "AI agent" demos are a chatbot with a nice prompt. ReturnGuard is the

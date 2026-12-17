@@ -18,6 +18,13 @@ handoff** — not on "an agent that answers".
 It runs entirely on one machine via Docker Compose. Nothing is deployed anywhere.
 The only things that cost money are the Groq and OpenAI API calls.
 
+![One return, step by step](docs/images/one-return-step-by-step.png)
+
+**Contents:** [The problem](#the-problem) · [How it works](#how-it-works) ·
+[Architecture](#architecture) · [Getting started](#getting-started) ·
+[Commands](#commands) · [Local URLs](#local-urls) ·
+[Scenario walkthroughs](#scenario-walkthroughs) · [Troubleshooting](#troubleshooting)
+
 ---
 
 ## The problem
@@ -117,6 +124,10 @@ the chain and fails on any tamper.
 | Identity | Keycloak — `customer` / `reviewer` / `admin`, plus one service account per agent |
 | Storage / email / secrets | MinIO / MailHog / **HashiCorp Vault** (every runtime secret) |
 
+### Architecture
+
+![ReturnGuard system architecture](docs/images/architecture.png)
+
 ### How a return flows through it
 
 ```
@@ -194,7 +205,7 @@ Start Docker Desktop once and wait for "Engine running".
 **First run** (about 15–20 minutes, mostly image downloads and builds):
 
 ```bash
-git clone <repo-url> returnguard && cd returnguard
+git clone https://github.com/lesliesam96/Retail_Returnguard-governed-ai-agents.git returnguard && cd returnguard
 
 python3 -m venv .venv && . .venv/bin/activate      # Windows (Git Bash): . .venv/Scripts/activate
 python -m pip install -r scripts/requirements.txt
@@ -224,7 +235,7 @@ process exits 0.
 | `python scripts/gen_secrets.py` | Generates every credential (Postgres, MinIO, Keycloak admin, Langfuse, Bifrost, ContextForge, Auth.js). Safe to re-run: it never rotates a value that is already set. |
 | `make up` | Starts ~18 containers (Postgres, Redis, Qdrant, MinIO, MailHog, Vault, Keycloak, Bifrost, ContextForge, MCP tools server, OPA, Langfuse + worker + ClickHouse, Prometheus, Grafana, backend, worker) after a preflight check; `make up-lite` skips Prometheus and Grafana. If a port is taken, stop its owner (typically a local Postgres on 5432). |
 | `make migrate` | Creates the schema with Alembic migrations. |
-| `make seed` | Loads 29 products with their photos (MinIO) and the return-policy documents the Policy agent searches. Existing photos are kept; `make seed-images` re-uploads `seed/images/*` over them. |
+| `make seed` | Loads 29 products with their photos (MinIO) and the return-policy documents the Policy agent searches. Existing photos are kept; `make seed-images` re-uploads `seed/images/*` over them. The photo for the Ceramic Mug Set (`RG-009`) is not in the repository; the seed falls back to a placeholder image downloaded from the product's `image_url`, which needs an internet connection. |
 | `make ai-setup` | Generates a synthetic history, trains the fraud-risk model, embeds the policy text into Qdrant, registers each agent's tool allow-list (ContextForge) and model allow-list (Bifrost), and pushes the agent prompts to Langfuse. |
 
 The first agent run is slow because the local model weights download once and are cached.

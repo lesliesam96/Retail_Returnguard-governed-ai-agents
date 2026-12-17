@@ -1,0 +1,14 @@
+# Keycloak client secrets that were committed in realm-export.json and frontend/.env.local.example
+# in the early history. They are rotated (the realm file now takes the web secret from .env and lets
+# Keycloak generate the others), so these old values no longer authenticate anything.
+f7f1784c8c23968730ae40c1d30664feef1277d8:frontend/.env.local.example:generic-api-key:13
+f7f1784c8c23968730ae40c1d30664feef1277d8:infra/keycloak/realm-export.json:generic-api-key:100
+f7f1784c8c23968730ae40c1d30664feef1277d8:infra/keycloak/realm-export.json:generic-api-key:120
+f7f1784c8c23968730ae40c1d30664feef1277d8:infra/keycloak/realm-export.json:generic-api-key:140
+f7f1784c8c23968730ae40c1d30664feef1277d8:infra/keycloak/realm-export.json:generic-api-key:160
+f7f1784c8c23968730ae40c1d30664feef1277d8:infra/keycloak/realm-export.json:generic-api-key:180
+f7f1784c8c23968730ae40c1d30664feef1277d8:infra/keycloak/realm-export.json:generic-api-key:200
+f7f1784c8c23968730ae40c1d30664feef1277d8:infra/keycloak/realm-export.json:generic-api-key:220
+f7f1784c8c23968730ae40c1d30664feef1277d8:infra/keycloak/realm-export.json:generic-api-key:54
+f7f1784c8c23968730ae40c1d30664feef1277d8:infra/keycloak/realm-export.json:generic-api-key:62
+f7f1784c8c23968730ae40c1d30664feef1277d8:infra/keycloak/realm-export.json:generic-api-key:80

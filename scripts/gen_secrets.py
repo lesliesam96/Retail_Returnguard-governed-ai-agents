@@ -25,6 +25,7 @@ GEN = {
     "POSTGRES_PASSWORD": lambda: secrets.token_urlsafe(24),
     "MINIO_ROOT_PASSWORD": lambda: secrets.token_urlsafe(24),
     "KEYCLOAK_ADMIN_PASSWORD": lambda: secrets.token_urlsafe(18),
+    "KEYCLOAK_WEB_CLIENT_SECRET": lambda: secrets.token_urlsafe(32),
     "LANGFUSE_SALT": lambda: secrets.token_urlsafe(24),
     "LANGFUSE_NEXTAUTH_SECRET": lambda: secrets.token_urlsafe(32),
     "NEXTAUTH_SECRET": lambda: secrets.token_urlsafe(32),
@@ -70,6 +71,10 @@ def main() -> None:
     g1, k1 = _fill(env_ex, env)
     # frontend AUTH_SECRET isn't in GEN's list — mint it here if still blank
     GEN["AUTH_SECRET"] = lambda: secrets.token_urlsafe(32)
+    # the frontend's Keycloak client secret must equal the one Keycloak imports from .env
+    web_secret = next(ln.split("=", 1)[1].strip() for ln in env.read_text().splitlines()
+                      if ln.startswith("KEYCLOAK_WEB_CLIENT_SECRET="))
+    GEN["KEYCLOAK_CLIENT_SECRET"] = lambda: web_secret
     g2, k2 = _fill(fe_ex, fe)
 
     print(f".env               : {g1} generated, {k1} kept")

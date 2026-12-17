@@ -135,6 +135,7 @@ services:
       KC_DB_URL: jdbc:postgresql://postgres:5432/returnguard?currentSchema=keycloak
       KC_DB_USERNAME: ${POSTGRES_USER}
       KC_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      KEYCLOAK_WEB_CLIENT_SECRET: ${KEYCLOAK_WEB_CLIENT_SECRET}  # filled into realm-export.json at import
       KC_HOSTNAME_STRICT: "false"
       KC_HTTP_ENABLED: "true"
       JAVA_OPTS_KC_HEAP: "-Xms256m -Xmx512m"
